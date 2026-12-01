@@ -1,71 +1,41 @@
-# Frontier Brief: From Public Signals to a Daily Technology Briefing
+# Frontier Brief V3.6: From public signals to a daily technology briefing
 
-Follow a few frontier technology questions closely, catch substantive work outside your usual feeds, and publish a short note whose claims any reader can verify. This repository is a reusable editorial workflow with starter templates — not a turnkey crawler or a list of private subscriptions. [中文说明](README.zh-CN.md)
+A reusable editorial workflow for following frontier technology and finding teams worth investigating. Start with a browser, an RSS reader, and Markdown, with no API keys. This repository contains a method, templates, and fictional examples, not a crawler, a private subscription list, or a delivery configuration. [中文说明](README.zh-CN.md)
 
-## What is in this repository (and what is not)
+## Start manually
 
-| Layer | Status in this repo | Purpose |
-| :--- | :--- | :--- |
-| **No-key manual workflow** | Included (`README.md`, `templates/`) | Start with a browser, feed reader, and Markdown folder; zero API keys required. |
-| **Personal automation blueprint** | Documented (`SETUP.md`) | Describes how I run a personal macOS setup (tiered X Lists + open RSS + scheduled collector/editor handoff); omits private accounts, scripts, local paths, and credentials. |
-| **Optional search APIs** | Documented (`SETUP.md`) | Optional discovery helpers (e.g., Tavily, AnySearch); not required dependencies and never used as primary evidence. |
-| **Sample issue & CSV rows** | Fictional (`examples/briefing.md`, `templates/*.csv`) | Synthetic writing and schema examples showing how to label evidence and caveats. |
+1. Write down the concrete questions worth following: which model changes what you can do, where robots work beyond a demo, or what actually reached orbit?
+2. Build a balanced source mix: practitioners, independent evaluators, official artifacts, and sources in commonly missed regions and languages. Record them in the [source registry](templates/source-registry.csv).
+3. Run all three passes below. Verify every candidate before deciding where it belongs. Use the [issue template](templates/issue.md) and [fictional example](examples/briefing.md). Include every substantiated development worth reporting; never force a quota, minimum, or maximum.
 
-## Start in 20 minutes
+## Follow people and official programs
 
-1. **Pick 3–5 concrete questions** you actually want answered each morning. Example: *How reliable are agent evaluations? Where are robots working beyond demos? What reached orbit? Which quantum milestones are error-corrected? What did a BCI study actually measure?*
-2. **Build a balanced starter source mix** for each theme: 1 explainer, 2 builders/testers, 1 independent evaluator, plus at least 1 official non-social source (lab blog, paper feed, repo, or regulatory filing) and sources in underrepresented regions/languages.
-3. **Populate [templates/source-registry.csv](templates/source-registry.csv)** (field definitions are in [SETUP.md](SETUP.md#csv-field-reference)). Run the three passes manually and pick 3–4 items with a real change. If fewer clear the bar, publish fewer.
-4. **Draft one short issue** using [templates/issue.md](templates/issue.md). Check every claim, date, and link against the primary source using the pre-send checklist at the bottom of [templates/issue.md](templates/issue.md). See [examples/briefing.md](examples/briefing.md) for a fictional example of cautious wording.
+- **X tiers:** Read all available entries in both `tier1` (core) and `tier2` (watch) every day. Tier 2 is an evidence filter, not an opt-out. Check material releases, independent leaderboard reversals, important strategy shifts, and substantive rebuttals against the originals, then put qualifying items in either section. Skip reposts without new information and commentary without substance. Use official blogs, papers, release notes, and the recorded fallbacks when X access fails; disclose any coverage gap.
+- **Discovery, not blanket following:** Sample people by their original work and use public Following lists only where available. Not using X is fine: start with official non-social feeds, conference papers, and repository releases.
+- **Official founder interviews:** Follow programs such as YC's [Lightcone](https://www.ycombinator.com/library/carousel/Lightcone%20Podcast), not Garry Tan's or other investors' personal accounts in `tier2`. Only include a concrete reusable method or a team worth checking. Skip generic advice, grand predictions without evidence, and recruitment promos. Separate founder self-report (`team_claim`), investor/host opinion (`investor_commentary`), and independently verified use or delivery (`independent_test` or `buyer_or_regulator`). If buyer evidence is absent, say so. Deduplicate the full episode and its clips by program + episode + core method or milestone, across the official site, YouTube, and podcast platforms.
 
-## Find people through X, then verify their work
+## Run three passes
 
-> **Prerequisite:** Viewing X's **Following** list currently requires a signed-in X account. If you prefer not to use X, skip straight to official lab blogs, RSS feeds, arXiv/conference proceedings, and public GitHub releases.
+| Pass | What to check |
+| --- | --- |
+| 1. Major changes | Check domestic and international primary releases: new models, speech and real-time audio, image/video/3D and other multimodal releases, open weights, and major tool changes such as renames, rewrites, and architecture switches. Include substantive work outside software. |
+| 2. People and debate | Scan both X tiers end to end and check author blogs and original talks. Capture material disagreements and link both sides when a peer makes a substantive rebuttal. |
+| 3. Blind spots | Independently check the same release categories across regions and languages, including Chinese and regional primary sources. Check official founder interviews and verify promising teams against product artifacts, independent tests, or buyers. |
 
-Start with a researcher, engineer, conference organizer, or independent evaluator whose judgment you already trust. Open their public **Following** list and sample deliberately rather than scrolling indefinitely:
+Use 24–72 hours as a discovery guide, not an excuse to make a recap sound new. Record both `event_date` and `source_date`. Use stable `entity + milestone` keys in the [event ledger](templates/event-ledger.csv); do not deduplicate by URL. Mark `first_release`, `open_weights`, `leaderboard_shift`, or `resurfaced_study` where applicable. If an old study resurfaces, only report a distinct increment such as new weights, code, replication, or a correction. Name the increment and date it separately; without it, skip. Do not conflate a benchmark maker's new result with the model's original release.
 
-- **Sampling stop rule:** Inspect **10–15 accounts** across different labs and roles that have posted original papers, reproducible experiments, releases, or substantive critiques in the **past 30 days**. Put candidates into `templates/source-registry.csv` first; do not auto-follow everything.
-- **Separate tiers with [X Lists](https://help.x.com/en/using-x/x-lists):**
-  - **`tier1` (core):** Scan daily for genuinely new claims, informed disagreements, and original artifacts. A trusted account can still be wrong or silent.
-  - **`tier2` (watchlist):** Include only substantial releases, new measurements, strategic shifts, or leads verified independently. Skip repost-only chatter.
-- **Keep non-X primary feeds (`official_rss` / `publisher`):** Prefer official lab feeds, papers, code repositories, mission operators, and regulatory registries so X outages or blind spots never stall your issue.
+## Write so the reader can judge
 
-## Run three passes, not one feed scroll
+- **Deep dives:** Use *What changed* / *How we know* / *What remains open* for material shifts, breakthroughs, and substantive debates. State who made or verified each claim and link to the exact artifact. If a peer disputes a key claim with evidence, put both sides and their source links together.
+- **High-signal flashes:** Include all other verified, valuable increments, two sentences plus a direct primary link each. Explain what changed, why it matters or what the evidence does not yet show. Group releases and tool shifts separately from people, debates, and verified leads. No forced quotas in either layer.
+- **Optional radar:** Capture a new team or method with its source, evidence boundary, and next verification step. Funding is not deployment; a pilot is not repeat use. Customer confirmation of a pilot is not confirmation of every metric.
 
-| Pass | Where to look | What to keep |
-| :--- | :--- | :--- |
-| **1. Major changes** | Official publishers, primary releases, research institutions, filing systems | New results or decisions with real technical or market effects |
-| **2. People and debate** | `tier1` / `tier2` X Lists, author blogs, official talks, interview transcripts | A specific argument, what supports it, and where informed people disagree |
-| **3. Blind spots** | Independent topic/region searches, university labs, local industry reports traced back to source, public repos | Substantive work missed by Passes 1–2 (e.g., deliberately check Chinese-language primary sources if tracking China) |
+## Automate only after a manual run works
 
-- **Discovery window & timestamps:** Use a 24–72 hour window as a guide. Record both `event_date` and `source_date` — a new article summarizing an old release is not a new release.
-- **Deduplication:** Deduplicate by **`entity + milestone`** in [templates/event-ledger.csv](templates/event-ledger.csv), never by URL. Reopen a recorded milestone only for a real new measurement, deployment, correction, or reversal.
-- **Twice-weekly deeper dives:** Rotate one familiar direction and one unfamiliar but promising direction. Identify the exact company or lab responsible (especially when a university, hospital, and commercial partner are all cited).
-
-## Write so the reader can judge for themselves
-
-Start with a 2–3 line **At a glance** orientation. For each item, use the same three-part structure as [templates/issue.md](templates/issue.md) and [examples/briefing.md](examples/briefing.md):
-
-1. **What changed** — Plain-language description of the new development.
-2. **How we know** — Exact primary source, date, and evidence type (`team_claim`, `independent_test`, or `buyer_or_regulator`). Link to the exact paper, release, filing, or repo, not a homepage.
-3. **What remains open** — What is still unproven, plus the concrete next signal that would confirm or reverse it.
-
-Distinguish claims **claim by claim**: funding is not deployment; a pilot is not repeat production use; registration is not clinical efficacy. Social posts and search snippets are leads until the primary source supports the exact wording.
-
-## Automate only after your manual run works
-
-My personal setup uses two tiered X Lists, several public RSS feeds, a scheduled macOS collection job (10 minutes before drafting, with an explicit timezone), and an editorial step that checks the snapshot health, searches independently, and archives the final Markdown.
-
-See [SETUP.md](SETUP.md) for the no-key route, CSV schema, source-failure fallbacks, optional search APIs, scheduled handoff format, and an optional AI drafting prompt. Before publishing any issue, run the pre-send checklist inside [templates/issue.md](templates/issue.md).
+Use [SETUP.md](SETUP.md) for optional automation, the schema, freshness checks, fallbacks, and drafting guidance. Publish a plain source status line with failures and any workarounds. Never save or share private profiles, private source lists, collector source code, credentials, local paths, or personal schedule or delivery details in this public repository.
 
 ## Review and improve
 
-Track primary-link coverage, duplicates, time spent, missed sectors, evidence corrections, and fallback runs. Periodically compare three consecutive issues against an independent 72-hour candidate list (built before peeking at your own picks) to separate substantive misses from editorial judgment calls.
+Twice a week, rotate a deeper look at a familiar direction and an unfamiliar but promising one. Name the lab or company responsible and separate partner roles. Periodically compare three consecutive issues against an independent list for the same 72-hour window, built before looking at the published picks. Distinguish access gaps from editorial misses. Keep changes and rollback conditions in the [rule log](templates/rule-changelog.md).
 
-Log every rule adjustment and its rollback condition in [templates/rule-changelog.md](templates/rule-changelog.md). A failed source is a coverage gap, not automatically a bad source.
-
-## License & maintenance
-
-Released under the [MIT License](LICENSE).
-
-*Maintenance note: Shared from my personal workflow as-is. Bug reports, clarifications, and small PRs are welcome; feature requests outside the core editorial workflow may not be prioritized.*
+[MIT License](LICENSE). Corrections, documentation improvements, and focused pull requests are welcome.
