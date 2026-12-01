@@ -1,0 +1,4 @@
+source_name,url,theme,role,tier,last_checked,access_status,fallback,notes
+Fictional Robotics Lab,https://example.org/lab/blog,robotics,publisher,official_rss,,untested,https://example.org/lab/feed.xml,Replace with a real official lab feed
+Dr. Example Builder (X),https://example.org/x/example_builder,agent-eval,builder,tier1,,untested,https://example.org/example-builder-blog,Replace with a real Tier 1 X account + blog fallback
+Example CN Research Group,https://example.org/cn-lab,robotics,evaluator,regional_web,,untested,https://example.org/cn-lab/releases,Replace with a real Chinese-language primary source

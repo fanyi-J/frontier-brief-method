@@ -1,0 +1,4 @@
+entity,milestone,event_date,source_date,primary_url,evidence_type,scope_caveat,decision,issue_date,next_signal
+Fictional Lab,first three-shift trial,2026-01-14,2026-01-15,https://example.org/lab/three-shift-trial,team_claim,Buyer confirmed trial only; 94/100 count unverified,publish,2026-01-15,Multi-week independent completion and intervention rate
+Fictional Orbital,static fire announced,2026-01-14,2026-01-15,https://example.org/orbital/post,team_claim,Short social teaser without telemetry or regulatory filing,hold,,Full test duration report or launch license filing
+Fictional AI Co,press recap of prior launch,2026-01-03,2026-01-15,https://example.org/news/recap,team_claim,Secondary recap of previously logged release with no new data,skip,,Real customer deployment or independent benchmark
